@@ -144,9 +144,11 @@ header::after{content:'';position:absolute;bottom:44px;right:0;width:52px;height
 
 /* SKILLS (full width) */
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.skills-grid .sg:last-child{grid-column:1/-1}
 .sg{padding:16px 18px;border:1px solid var(--bdr);border-radius:7px;background:var(--surf);transition:border-color .2s,box-shadow .2s}
 .sg:hover{border-color:var(--gold-bd);box-shadow:0 0 18px rgba(244,199,82,.10)}
 .sgl{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;line-height:1.5}
+.sgd{font-size:13.5px;color:var(--text2);line-height:1.7;margin-bottom:12px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:3px;border:1px solid;transition:all .14s}
 .tag:hover{transform:scale(1.04)}
@@ -376,7 +378,7 @@ footer{margin-top:20px;padding-top:22px;border-top:1px solid var(--bdr);display:
 <section class="section">
   <div class="sl">About Me</div>
   <p class="summary">
-    Software engineer and game developer (B.Sc. Computer Science &amp; Engineering) and founder of Strawberries Studios, currently developing Project Moon, an open-world fantasy action game in Unreal Engine 5 C++. My work centers on event-driven, data-driven systems: pooling, pre-baked schedules and scenarios, and lightweight runtime selection from Data Assets, so NPC behavior and combat feel fluid with minimal CPU cost. Released 11 games and 13 prototypes on PC and mobile; aiming for senior engine and gameplay engineering.
+    Software engineer and game developer (B.Sc. Computer Science &amp; Engineering) and founder of Strawberries Studios, currently developing Project Moon, an open-world fantasy action game in Unreal Engine 5 C++. My work centers on event-driven, data-driven systems: pooling, pre-baked schedules and scenarios, and lightweight runtime selection from Data Assets, so NPC behavior and combat feel fluid with minimal CPU cost.
   </p>
 </section>
 
@@ -612,7 +614,7 @@ footer{margin-top:20px;padding-top:22px;border-top:1px solid var(--bdr);display:
 </aside>
 </div>
 
-<!-- SKILLS (full width) -->
+<!-- SKILLS (full width) — same groups and order as the CV -->
 <section class="wide">
   <div class="sl">Skills</div>
   <div class="skills-grid">
@@ -628,21 +630,17 @@ footer{margin-top:20px;padding-top:22px;border-top:1px solid var(--bdr);display:
     <div class="sg">
       <div class="sgl">Engines &amp; Frameworks</div>
       <div class="tags">
-        <span class="tag g">Unreal Engine 5</span><span class="tag g">Unity Engine</span>
+        <span class="tag g">Unreal Engine 5</span><span class="tag g">Unity</span>
         <span class="tag v">.NET</span><span class="tag v">ASP.NET</span><span class="tag v">MAUI</span>
-        <span class="tag v">Blender</span>
       </div>
     </div>
 
     <div class="sg">
-      <div class="sgl">Gameplay &amp; AI</div>
+      <div class="sgl">AI &amp; Combat</div>
+      <p class="sgd">Enemy, companion and NPC AI written entirely in C++ on a custom state-based brain, with attacks, dodging, defending and hit reactions.</p>
       <div class="tags">
-        <span class="tag g">Behavior Trees</span><span class="tag g">Finite State Machines</span>
-        <span class="tag g">GOAP</span><span class="tag g">Utility AI</span>
-        <span class="tag v">Event-Driven Systems</span>
-        <span class="tag v">Data-Driven NPC Pipelines</span>
-        <span class="tag v">Parallel State Machines</span>
-        <span class="tag v">Zero-Tick Brain Architecture</span>
+        <span class="tag g">Gameplay Ability System (GAS)</span>
+        <span class="tag v">Behavior Trees (C++ &amp; Blueprint)</span>
       </div>
     </div>
 
@@ -654,10 +652,7 @@ footer{margin-top:20px;padding-top:22px;border-top:1px solid var(--bdr);display:
         <span class="tag v">Snapshot Blending</span>
         <span class="tag v">Motion Matching (GASP C++)</span>
         <span class="tag v">Upper/Lower Body Concurrent Layers</span>
-        <span class="tag v">MetaHuman Face Pipeline</span>
-        <span class="tag v">ControlRig</span>
-        <span class="tag v">RigLogic</span>
-        <span class="tag v">Face Control Board</span>
+        <span class="tag v">MetaHuman Face Pipeline (ControlRig · RigLogic · Face Control Board)</span>
         <span class="tag v">Proxy Anim Instances</span>
         <span class="tag v">Animation Sequencer</span>
       </div>
@@ -696,16 +691,8 @@ footer{margin-top:20px;padding-top:22px;border-top:1px solid var(--bdr);display:
       <div class="sgl">Tools</div>
       <div class="tags">
         <span class="tag v">Git</span><span class="tag v">Agile / Scrum</span>
-        <span class="tag v">Technical Documentation</span><span class="tag v">Blender</span>
-      </div>
-    </div>
-
-    <div class="sg">
-      <div class="sgl">Soft Skills</div>
-      <div class="tags">
-        <span class="tag r">Problem solving</span><span class="tag r">Quality and attention to detail</span>
-        <span class="tag r">Adaptability</span><span class="tag r">Project management</span>
-        <span class="tag r">Teamwork and leadership</span>
+        <span class="tag v">Technical Documentation</span>
+        <span class="tag v">UMG (Unreal UI, C++ &amp; Blueprint)</span>
       </div>
     </div>
 
@@ -727,7 +714,7 @@ footer{margin-top:20px;padding-top:22px;border-top:1px solid var(--bdr);display:
     <div class="titem">
       <div class="ttitle">AI &amp; combat</div>
       <ul class="tlist">
-        <li>Enemy, companion and NPC AI written entirely in C++ (no Behavior Trees), with attacks, dodging, defending and hit reactions.</li>
+        <li>Enemy, companion and NPC AI written entirely in C++, with attacks, dodging, defending and hit reactions.</li>
       </ul>
       <div class="ptags"><span class="ptag">Event-Driven Systems</span><span class="ptag">Finite State Machines</span><span class="ptag">Parallel State Machines</span><span class="ptag">Zero-Tick Brain Architecture</span></div>
     </div>
