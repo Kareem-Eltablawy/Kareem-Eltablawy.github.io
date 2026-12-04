@@ -42,10 +42,6 @@
 
   /* small rose with a violet leaf and a gold leaf */
   --sprig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 21C6 24 2 18 3 14c7-1 11 2 11 7z' fill='%237B5CD6'/%3E%3Cpath d='M14 21c8 3 12-3 11-7-7-1-11 2-11 7z' fill='%23F4C752'/%3E%3Ccircle cx='14' cy='12' r='8.5' fill='%23C8283F' stroke='%237A0F22' stroke-width='.7'/%3E%3Cpath d='M14 12a1 1 0 0 1 2 0a2 2 0 0 1-4 0a3 3 0 0 1 6 0a4 4 0 0 1-8 0a5 5 0 0 1 10 0a6 6 0 0 1-12 0' fill='none' stroke='%23FF9DAE' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
-
-  /* christmas icons used by section labels and card corners */
-  --gift-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='13' width='26' height='17' rx='2' fill='%23D93550'/%3E%3Crect x='2' y='9' width='28' height='6' rx='2' fill='%23C8283F'/%3E%3Crect x='14' y='9' width='4' height='21' fill='%23F4C752'/%3E%3Cpath d='M16 9C11 2 5 4 7 8C8.5 10.5 13 9.5 16 9ZM16 9C21 2 27 4 25 8C23.5 10.5 19 9.5 16 9Z' fill='none' stroke='%23F4C752' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --balloon-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 52'%3E%3Cpath d='M12 29c-2 4 2 6 0 10s-2 7 0 11' fill='none' stroke='%23D3C8EC' stroke-width='1.4' stroke-linecap='round'/%3E%3Cellipse cx='12' cy='13' rx='10' ry='12.5' fill='%23D93550'/%3E%3Cpath d='M12 25.5l-3 3.5h6z' fill='%23D93550'/%3E%3Cellipse cx='8' cy='9' rx='2.2' ry='4' fill='%23fff' opacity='.35'/%3E%3C/svg%3E");
 }
 html{scroll-behavior:smooth}
 ::selection{background:rgba(244,199,82,.40);color:#fff}
@@ -227,126 +223,16 @@ footer{margin-top:20px;padding-top:22px;border-top:1px solid var(--bdr);display:
   .lnk{color:#4B2FA8}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-
-/* CHRISTMAS (remove class="xmas" from <body> to switch it all off) */
-.ctrl-tree,.xstars,.cable{display:none}
-body.xmas .ctrl-flower,body.xmas .vine{display:none}
-body.xmas .ctrl-tree{display:block}
-body.xmas .xstars,body.xmas .cable{display:block}
-
-.xstars{position:absolute;left:0;top:0;width:100%;height:120px;z-index:-1;pointer-events:none;color:var(--gold)}
-.xstars .sv{color:var(--violet-l)}
-.xstars .sw{color:#fff}
-.xstars use{opacity:.3;animation:twinkle 3.2s ease-in-out infinite}
-.xstars use:nth-child(2n){animation-duration:4.1s;animation-delay:-1.3s}
-.xstars use:nth-child(3n){animation-duration:2.7s;animation-delay:-2.1s}
-
-.cable{position:absolute;top:2px;right:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
-.cable .swing{transform-origin:130px 24px;animation:swing 5s ease-in-out infinite alternate}
-.cable .tw,.ctrl-tree .tw{animation:twinkle 2.4s ease-in-out infinite}
-.cable .tw:nth-child(2n),.ctrl-tree .tw:nth-child(2n){animation-delay:-.8s}
-.cable .tw:nth-child(3n),.ctrl-tree .tw:nth-child(3n){animation-delay:-1.6s}
-
-@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
-@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-
-@media(max-width:860px){body.xmas .cable{display:none}}
-@media(prefers-reduced-motion:reduce){
-  .xstars use,.cable .swing,.cable .tw,.ctrl-tree .tw{animation:none}
-  .xstars use{opacity:.8}
-}
-@media print{.xstars,.cable{display:none!important}}
-
-/* CHRISTMAS DECOR: small reindeer, presents, red balloons (all tied to body.xmas) */
-.xscene,.xfoot{display:none}
-body.xmas header{margin-bottom:26px}
-body.xmas .fdiv{display:none}
-
-body.xmas .xscene{display:flex;align-items:flex-end;gap:14px;margin:0 0 44px;pointer-events:none}
-.xscene svg,.xfoot svg{flex:0 1 auto;min-width:0;max-width:100%;height:auto;overflow:visible}
-.xscene .xl{flex:1;min-width:12px;height:1px;margin-bottom:12px;background:linear-gradient(90deg,transparent,var(--bdr-hi),transparent)}
-body.xmas .xfoot{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:52px 0 6px;pointer-events:none}
-.xfoot .xf-m{transform:scaleX(-1)}
-
-/* section label and card corner icons become presents and red balloons */
-body.xmas .sl::before{background-image:var(--gift-r)}
-body.xmas .proj::after{background-image:var(--gift-r)}
-body.xmas .proj:nth-of-type(even)::after{background-image:var(--balloon-r)}
-
-/* balloons float, deer bob (pure CSS animation, no scripts) */
-.fl{transform-box:fill-box;transform-origin:50% 100%;animation:floaty 4.6s ease-in-out infinite}
-.fl.f2{animation-duration:5.4s;animation-delay:-1.4s}
-.fl.f3{animation-duration:4.1s;animation-delay:-2.3s}
-.db{animation:bob 1.8s ease-in-out infinite}
-.db.d2{animation-delay:-.6s}
-.db.d3{animation-delay:-1.2s}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-6px) rotate(2.5deg)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-
-@media(max-width:700px){
-  body.xmas .xscene .xl,body.xmas .xscene .xs-r{display:none}
-  body.xmas .xscene{justify-content:space-between;gap:8px}
-}
-@media(prefers-reduced-motion:reduce){
-  .fl,.db{animation:none}
-}
-@media print{.xscene,.xfoot{display:none!important}}
 </style>
 </head>
-<body class="xmas">
+<body>
 
-<!-- decorative definitions (no text): rose, star, leaf, gift, balloon, reindeer, vine patterns -->
+<!-- decorative definitions (no text): rose, leaf, vine patterns -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="rose" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="10" fill="#C8283F" stroke="#7A0F22" stroke-width=".8"/>
       <path d="M12 12a1 1 0 0 1 2 0a2 2 0 0 1-4 0a3 3 0 0 1 6 0a4 4 0 0 1-8 0a5 5 0 0 1 10 0a6 6 0 0 1-12 0a7 7 0 0 1 14 0" fill="none" stroke="#FF9DAE" stroke-width="1.1" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="star4" viewBox="0 0 20 20">
-      <path d="M10 0C10.8 6 14 9.2 20 10C14 10.8 10.8 14 10 20C9.2 14 6 10.8 0 10C6 9.2 9.2 6 10 0Z" fill="currentColor"/>
-    </symbol>
-
-    <!-- present: box colour comes from the "color" of the <use> -->
-    <symbol id="gift" viewBox="0 0 32 32">
-      <rect x="3" y="13" width="26" height="17" rx="2" fill="currentColor"/>
-      <rect x="2" y="9" width="28" height="6" rx="2" fill="currentColor"/>
-      <rect x="2" y="9" width="28" height="6" rx="2" fill="#000" opacity=".18"/>
-      <rect x="14" y="9" width="4" height="21" fill="#F4C752"/>
-      <path d="M16 9C11 2 5 4 7 8C8.5 10.5 13 9.5 16 9ZM16 9C21 2 27 4 25 8C23.5 10.5 19 9.5 16 9Z" fill="#F4C752" fill-opacity=".3" stroke="#F4C752" stroke-width="2.2" stroke-linejoin="round"/>
-    </symbol>
-
-    <!-- balloon: colour comes from the "color" of the <use> -->
-    <symbol id="balloon" viewBox="0 0 24 52">
-      <path d="M12 29c-2 4 2 6 0 10s-2 7 0 11" fill="none" stroke="#D3C8EC" stroke-width="1.2" stroke-linecap="round"/>
-      <ellipse cx="12" cy="13" rx="10" ry="12.5" fill="currentColor"/>
-      <path d="M12 25.5l-3 3.5h6z" fill="currentColor"/>
-      <ellipse cx="8" cy="9" rx="2.2" ry="4" fill="#fff" opacity=".35"/>
-    </symbol>
-
-    <!-- small reindeer facing right, with a violet scarf and a red nose -->
-    <symbol id="deer" viewBox="0 0 64 60">
-      <g fill="#7A4E2A">
-        <rect x="14" y="40" width="4.4" height="17" rx="2"/>
-        <rect x="21" y="41" width="4.4" height="16" rx="2"/>
-        <rect x="37" y="41" width="4.4" height="16" rx="2"/>
-        <rect x="44" y="40" width="4.4" height="17" rx="2"/>
-      </g>
-      <ellipse cx="30" cy="38" rx="18" ry="10" fill="#9B6B3F"/>
-      <circle cx="11" cy="33" r="3.2" fill="#F1EBFF"/>
-      <ellipse cx="45" cy="29" rx="6" ry="11" transform="rotate(28 45 29)" fill="#9B6B3F"/>
-      <path d="M41 25C45 31 51 30 54 26" fill="none" stroke="#B79CFF" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M44 30L42.5 38" fill="none" stroke="#B79CFF" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="51" cy="20" r="7" fill="#9B6B3F"/>
-      <ellipse cx="57" cy="23" rx="5" ry="4" fill="#B98552"/>
-      <circle cx="61" cy="23" r="2.6" fill="#D93550"/>
-      <circle cx="53" cy="18" r="1.2" fill="#1A0F2E"/>
-      <ellipse cx="46" cy="13" rx="2.2" ry="4.4" transform="rotate(-35 46 13)" fill="#7A4E2A"/>
-      <g fill="none" stroke="#E3B341" stroke-width="1.8" stroke-linecap="round">
-        <path d="M49 14C47 9 47 5 49 2M47.6 8.5C45 7.5 44 6 43.6 4"/>
-        <path d="M53 13.5C54 9 56 6 59 4.5M55.2 8.4C57.5 8.5 59 8 60 6.5"/>
-      </g>
-      <circle cx="45.5" cy="32" r="1.7" fill="#F4C752"/>
     </symbol>
 
     <path id="lf" d="M0 0C4 -5 12 -5 18 0C12 5 4 5 0 0Z"/>
@@ -425,53 +311,6 @@ body.xmas .proj:nth-of-type(even)::after{background-image:var(--balloon-r)}
 <!-- HEADER -->
 <header>
 
-  <!-- CHRISTMAS STARS -->
-  <svg class="xstars" aria-hidden="true" focusable="false">
-    <use href="#star4" x="50%" y="8" width="14" height="14"/>
-    <use class="sw" href="#star4" x="55%" y="40" width="9" height="9"/>
-    <use class="sv" href="#star4" x="59%" y="12" width="11" height="11"/>
-    <use href="#star4" x="63%" y="52" width="8" height="8"/>
-    <use class="sw" href="#star4" x="66%" y="4" width="8" height="8"/>
-    <use class="sv" href="#star4" x="69%" y="38" width="10" height="10"/>
-    <use href="#star4" x="72%" y="18" width="12" height="12"/>
-  </svg>
-
-  <!-- CHRISTMAS CABLE CAR -->
-  <svg class="cable" width="260" height="100" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <path d="M0 16Q130 34 260 10" stroke="#C99A2E" stroke-width="2" stroke-linecap="round"/>
-    <g>
-      <circle class="tw" cx="26" cy="22" r="2.6" fill="#FF8797"/>
-      <circle class="tw" cx="65" cy="25" r="2.6" fill="#F4C752"/>
-      <circle class="tw" cx="104" cy="27" r="2.6" fill="#B79CFF"/>
-      <circle class="tw" cx="156" cy="26" r="2.6" fill="#FF8797"/>
-      <circle class="tw" cx="195" cy="22" r="2.6" fill="#F4C752"/>
-      <circle class="tw" cx="234" cy="17" r="2.6" fill="#B79CFF"/>
-    </g>
-    <circle cx="130" cy="24" r="4.2" fill="#F4C752" stroke="#C99A2E" stroke-width="1.2"/>
-    <g class="swing">
-      <path d="M130 28V38" stroke="#C99A2E" stroke-width="2.2" stroke-linecap="round"/>
-      <!-- cage -->
-      <rect x="98" y="50" width="64" height="36" rx="3" fill="#FFE9B0" fill-opacity=".16" stroke="#F4C752" stroke-width="2"/>
-      <path d="M130 56L123 69H137ZM130 63L121 79H139Z" fill="#2E9B5F"/>
-      <circle cx="130" cy="55" r="2" fill="#F4C752"/>
-      <rect x="109" y="76" width="9" height="8" fill="#D93550"/>
-      <rect x="141" y="73" width="10" height="11" fill="#7B5CD6"/>
-      <path d="M113.5 76V84M109 80H118M146 73V84M141 78.5H151" stroke="#F4C752" stroke-width="1.2"/>
-      <path d="M108 50V86M119 50V86M141 50V86M152 50V86" stroke="#F4C752" stroke-width="1.5"/>
-      <rect x="94" y="84" width="72" height="7" rx="2" fill="#C8283F" stroke="#7A0F22" stroke-width="1.2"/>
-      <!-- snowy roof -->
-      <path d="M92 50L130 32L168 50Z" fill="#C8283F" stroke="#7A0F22" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M99 46L130 33.5L161 46Q155 51 149 47Q143 52 137 47Q131 52 125 47Q119 52 113 47Q107 51 99 46Z" fill="#F1EBFF"/>
-      <!-- lights under the roof -->
-      <g>
-        <circle class="tw" cx="103" cy="55" r="2" fill="#F4C752"/>
-        <circle class="tw" cx="113.5" cy="55" r="2" fill="#FF8797"/>
-        <circle class="tw" cx="146.5" cy="55" r="2" fill="#B79CFF"/>
-        <circle class="tw" cx="157" cy="55" r="2" fill="#F4C752"/>
-      </g>
-    </g>
-  </svg>
-
   <svg class="vine" width="250" height="96" viewBox="0 0 250 96" fill="none" aria-hidden="true">
     <path d="M246 10C204 8 186 38 148 44S78 40 30 66" stroke="#C99A2E" stroke-width="1.8" stroke-linecap="round"/>
     <g fill="#7B5CD6">
@@ -517,33 +356,6 @@ body.xmas .proj:nth-of-type(even)::after{background-image:var(--balloon-r)}
       <circle cx="23" cy="23" r="2.4" fill="#D93550"/>
     </svg>
 
-    <!-- CHRISTMAS TREE -->
-    <svg class="ctrl ctrl-tree" width="52" height="60" viewBox="0 0 52 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="22" y="50" width="8" height="8" rx="1" fill="#8A5A2B" stroke="#5A3A18" stroke-width=".8"/>
-      <g stroke="#0F4D30" stroke-width=".9" stroke-linejoin="round">
-        <polygon points="26,26 6,51 46,51" fill="#1F7A4D"/>
-        <polygon points="26,17 11,39 41,39" fill="#2A9060"/>
-        <polygon points="26,10 15,27 37,27" fill="#37A872"/>
-      </g>
-      <g stroke="#F4C752" stroke-width="1.2" stroke-linecap="round">
-        <path d="M17 25Q26 30 35 25"/>
-        <path d="M13 37Q26 43 39 37"/>
-        <path d="M10 48Q26 54 42 48"/>
-      </g>
-      <g>
-        <circle class="tw" cx="24" cy="20" r="1.8" fill="#D93550"/>
-        <circle class="tw" cx="29" cy="23" r="1.6" fill="#F4C752"/>
-        <circle class="tw" cx="18" cy="33" r="1.8" fill="#B79CFF"/>
-        <circle class="tw" cx="31" cy="31" r="1.8" fill="#FF8797"/>
-        <circle class="tw" cx="14" cy="44" r="1.8" fill="#F4C752"/>
-        <circle class="tw" cx="25" cy="43" r="1.8" fill="#D93550"/>
-        <circle class="tw" cx="37" cy="44" r="1.8" fill="#B79CFF"/>
-      </g>
-      <polygon points="26,1 27.5,4.9 31.7,5.2 28.5,7.8 29.5,11.9 26,9.6 22.5,11.9 23.5,7.8 20.3,5.2 24.5,4.9" fill="#F4C752" stroke="#C99A2E" stroke-width=".8" stroke-linejoin="round"/>
-      <use class="tw" href="#star4" x="5" y="9" width="7" height="7" style="color:#FFE0A0"/>
-      <use class="tw" href="#star4" x="41" y="13" width="6" height="6" style="color:#D9CCFF"/>
-    </svg>
-
     <div>
       <h1 class="name">Kareem Eltablawy<span class="cursor" aria-hidden="true"></span></h1>
       <div class="role">Software Engineer &nbsp;|&nbsp; Unreal Engine &amp; Unity Game Developer</div>
@@ -560,37 +372,6 @@ body.xmas .proj:nth-of-type(even)::after{background-image:var(--balloon-r)}
     <span>Shebin Elkom, Egypt</span>
   </div>
 </header>
-
-<!-- CHRISTMAS SCENE: red balloons, presents and small reindeer -->
-<div class="xscene" aria-hidden="true">
-  <svg class="xs-b" width="74" height="60" viewBox="0 0 90 72" focusable="false">
-    <g class="fl f1"><use href="#balloon" x="2" y="8" width="26" height="56" style="color:#D93550"/></g>
-    <g class="fl f2"><use href="#balloon" x="32" y="2" width="26" height="56" style="color:#C8283F"/></g>
-    <g class="fl f3"><use href="#balloon" x="62" y="10" width="26" height="56" style="color:#FF8797"/></g>
-  </svg>
-  <svg class="xs-g" width="86" height="43" viewBox="0 0 100 50" focusable="false">
-    <use href="#gift" x="0" y="18" width="32" height="32" style="color:#D93550"/>
-    <use href="#gift" x="30" y="26" width="24" height="24" style="color:#7B5CD6"/>
-    <use href="#gift" x="52" y="8" width="42" height="42" style="color:#1F7A4D"/>
-  </svg>
-  <i class="xl"></i>
-  <svg class="xs-d" width="186" height="56" viewBox="0 0 200 60" focusable="false">
-    <g class="db d1"><use href="#deer" x="0" y="0" width="64" height="60"/></g>
-    <g class="db d2"><use href="#deer" x="68" y="0" width="64" height="60"/></g>
-    <g class="db d3"><use href="#deer" x="136" y="0" width="64" height="60"/></g>
-  </svg>
-  <i class="xl"></i>
-  <svg class="xs-g xs-r" width="86" height="43" viewBox="0 0 100 50" focusable="false">
-    <use href="#gift" x="0" y="8" width="42" height="42" style="color:#7B5CD6"/>
-    <use href="#gift" x="44" y="22" width="28" height="28" style="color:#D93550"/>
-    <use href="#gift" x="70" y="14" width="30" height="36" style="color:#1F7A4D"/>
-  </svg>
-  <svg class="xs-b xs-r" width="74" height="60" viewBox="0 0 90 72" focusable="false">
-    <g class="fl f2"><use href="#balloon" x="4" y="4" width="26" height="56" style="color:#C8283F"/></g>
-    <g class="fl f3"><use href="#balloon" x="34" y="10" width="26" height="56" style="color:#D93550"/></g>
-    <g class="fl f1"><use href="#balloon" x="62" y="2" width="26" height="56" style="color:#FF8797"/></g>
-  </svg>
-</div>
 
 <div class="layout">
 <main>
@@ -1095,7 +876,7 @@ body.xmas .proj:nth-of-type(even)::after{background-image:var(--balloon-r)}
   </div>
 </section>
 
-<!-- FLORAL DIVIDER (hidden while the Christmas theme is on) -->
+<!-- FLORAL DIVIDER -->
 <div class="fdiv" aria-hidden="true">
   <i></i>
   <svg viewBox="0 0 120 40" width="130" height="43" xmlns="http://www.w3.org/2000/svg">
@@ -1114,22 +895,6 @@ body.xmas .proj:nth-of-type(even)::after{background-image:var(--balloon-r)}
     <use href="#rose" x="47" y="7" width="26" height="26"/>
   </svg>
   <i></i>
-</div>
-
-<!-- CHRISTMAS FOOTER SCENE: two reindeer and a pile of presents -->
-<div class="xfoot" aria-hidden="true">
-  <svg class="xf-d" width="58" height="54" viewBox="0 0 64 60" focusable="false">
-    <g class="db d1"><use href="#deer" x="0" y="0" width="64" height="60"/></g>
-  </svg>
-  <svg class="xf-g" width="118" height="52" viewBox="0 0 120 52" focusable="false">
-    <use href="#gift" x="0" y="20" width="32" height="32" style="color:#7B5CD6"/>
-    <use href="#gift" x="28" y="8" width="44" height="44" style="color:#D93550"/>
-    <use href="#gift" x="70" y="22" width="30" height="30" style="color:#1F7A4D"/>
-    <use href="#gift" x="96" y="30" width="22" height="22" style="color:#FF8797"/>
-  </svg>
-  <svg class="xf-d xf-m" width="58" height="54" viewBox="0 0 64 60" focusable="false">
-    <g class="db d3"><use href="#deer" x="0" y="0" width="64" height="60"/></g>
-  </svg>
 </div>
 
 <footer>
