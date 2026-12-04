@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Kareem Eltablawy — Unreal Engine &amp; Unity Game Developer</title>
-<meta name="description" content="Software Engineer | Unreal Engine &amp; Unity Game Developer — founder of Strawberries, developing Project Moon in UE5 C++. Event-driven, data-driven gameplay, AI, animation and performance systems in UE5 and Unity.">
+<meta name="description" content="Software Engineer | Unreal Engine &amp; Unity Game Developer — founder of Strawberries Studios, developing Project Moon in UE5 C++. Event-driven, data-driven gameplay, AI, animation and performance systems in UE5 and Unity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +42,10 @@
 
   /* small rose with a violet leaf and a gold leaf */
   --sprig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 21C6 24 2 18 3 14c7-1 11 2 11 7z' fill='%237B5CD6'/%3E%3Cpath d='M14 21c8 3 12-3 11-7-7-1-11 2-11 7z' fill='%23F4C752'/%3E%3Ccircle cx='14' cy='12' r='8.5' fill='%23C8283F' stroke='%237A0F22' stroke-width='.7'/%3E%3Cpath d='M14 12a1 1 0 0 1 2 0a2 2 0 0 1-4 0a3 3 0 0 1 6 0a4 4 0 0 1-8 0a5 5 0 0 1 10 0a6 6 0 0 1-12 0' fill='none' stroke='%23FF9DAE' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  /* christmas icons used by section labels and card corners */
+  --gift-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='13' width='26' height='17' rx='2' fill='%23D93550'/%3E%3Crect x='2' y='9' width='28' height='6' rx='2' fill='%23C8283F'/%3E%3Crect x='14' y='9' width='4' height='21' fill='%23F4C752'/%3E%3Cpath d='M16 9C11 2 5 4 7 8C8.5 10.5 13 9.5 16 9ZM16 9C21 2 27 4 25 8C23.5 10.5 19 9.5 16 9Z' fill='none' stroke='%23F4C752' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --balloon-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 52'%3E%3Cpath d='M12 29c-2 4 2 6 0 10s-2 7 0 11' fill='none' stroke='%23D3C8EC' stroke-width='1.4' stroke-linecap='round'/%3E%3Cellipse cx='12' cy='13' rx='10' ry='12.5' fill='%23D93550'/%3E%3Cpath d='M12 25.5l-3 3.5h6z' fill='%23D93550'/%3E%3Cellipse cx='8' cy='9' rx='2.2' ry='4' fill='%23fff' opacity='.35'/%3E%3C/svg%3E");
 }
 html{scroll-behavior:smooth}
 ::selection{background:rgba(244,199,82,.40);color:#fff}
@@ -111,7 +115,7 @@ header::after{content:'';position:absolute;bottom:44px;right:0;width:52px;height
 .job li::before,.tlist li::before{content:'';position:absolute;left:2px;top:.62em;width:9px;height:9px;background:var(--gold);border-radius:0 100% 0 100%}
 .hl{color:var(--gold-l);font-weight:600}
 
-/* CARDS (projects, education, works, volunteering, certifications) */
+/* CARDS (projects, education, volunteering, certifications) */
 .proj{position:relative;padding:18px 20px;border:1px solid var(--bdr);border-radius:7px;background:var(--surf);margin-bottom:12px;transition:border-color .2s,box-shadow .2s,transform .18s}
 .proj::after{content:'';position:absolute;top:10px;right:12px;width:24px;height:24px;background:var(--sprig) center/contain no-repeat;opacity:.7;pointer-events:none;transition:opacity .2s}
 .proj:hover{border-color:var(--gold-bd);box-shadow:0 0 22px rgba(244,199,82,.12);transform:translateX(4px)}
@@ -148,7 +152,6 @@ header::after{content:'';position:absolute;bottom:44px;right:0;width:52px;height
 .sg{padding:16px 18px;border:1px solid var(--bdr);border-radius:7px;background:var(--surf);transition:border-color .2s,box-shadow .2s}
 .sg:hover{border-color:var(--gold-bd);box-shadow:0 0 18px rgba(244,199,82,.10)}
 .sgl{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;line-height:1.5}
-.sgd{font-size:13.5px;color:var(--text2);line-height:1.7;margin-bottom:12px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:3px;border:1px solid;transition:all .14s}
 .tag:hover{transform:scale(1.04)}
@@ -253,11 +256,46 @@ body.xmas .xstars,body.xmas .cable{display:block}
   .xstars use{opacity:.8}
 }
 @media print{.xstars,.cable{display:none!important}}
+
+/* CHRISTMAS DECOR: small reindeer, presents, red balloons (all tied to body.xmas) */
+.xscene,.xfoot{display:none}
+body.xmas header{margin-bottom:26px}
+body.xmas .fdiv{display:none}
+
+body.xmas .xscene{display:flex;align-items:flex-end;gap:14px;margin:0 0 44px;pointer-events:none}
+.xscene svg,.xfoot svg{flex:0 1 auto;min-width:0;max-width:100%;height:auto;overflow:visible}
+.xscene .xl{flex:1;min-width:12px;height:1px;margin-bottom:12px;background:linear-gradient(90deg,transparent,var(--bdr-hi),transparent)}
+body.xmas .xfoot{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:52px 0 6px;pointer-events:none}
+.xfoot .xf-m{transform:scaleX(-1)}
+
+/* section label and card corner icons become presents and red balloons */
+body.xmas .sl::before{background-image:var(--gift-r)}
+body.xmas .proj::after{background-image:var(--gift-r)}
+body.xmas .proj:nth-of-type(even)::after{background-image:var(--balloon-r)}
+
+/* balloons float, deer bob (pure CSS animation, no scripts) */
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:floaty 4.6s ease-in-out infinite}
+.fl.f2{animation-duration:5.4s;animation-delay:-1.4s}
+.fl.f3{animation-duration:4.1s;animation-delay:-2.3s}
+.db{animation:bob 1.8s ease-in-out infinite}
+.db.d2{animation-delay:-.6s}
+.db.d3{animation-delay:-1.2s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-6px) rotate(2.5deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+
+@media(max-width:700px){
+  body.xmas .xscene .xl,body.xmas .xscene .xs-r{display:none}
+  body.xmas .xscene{justify-content:space-between;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fl,.db{animation:none}
+}
+@media print{.xscene,.xfoot{display:none!important}}
 </style>
 </head>
 <body class="xmas">
 
-<!-- decorative definitions (no text): rose, star, leaf, vine patterns -->
+<!-- decorative definitions (no text): rose, star, leaf, gift, balloon, reindeer, vine patterns -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="rose" viewBox="0 0 24 24">
@@ -267,6 +305,48 @@ body.xmas .xstars,body.xmas .cable{display:block}
 
     <symbol id="star4" viewBox="0 0 20 20">
       <path d="M10 0C10.8 6 14 9.2 20 10C14 10.8 10.8 14 10 20C9.2 14 6 10.8 0 10C6 9.2 9.2 6 10 0Z" fill="currentColor"/>
+    </symbol>
+
+    <!-- present: box colour comes from the "color" of the <use> -->
+    <symbol id="gift" viewBox="0 0 32 32">
+      <rect x="3" y="13" width="26" height="17" rx="2" fill="currentColor"/>
+      <rect x="2" y="9" width="28" height="6" rx="2" fill="currentColor"/>
+      <rect x="2" y="9" width="28" height="6" rx="2" fill="#000" opacity=".18"/>
+      <rect x="14" y="9" width="4" height="21" fill="#F4C752"/>
+      <path d="M16 9C11 2 5 4 7 8C8.5 10.5 13 9.5 16 9ZM16 9C21 2 27 4 25 8C23.5 10.5 19 9.5 16 9Z" fill="#F4C752" fill-opacity=".3" stroke="#F4C752" stroke-width="2.2" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- balloon: colour comes from the "color" of the <use> -->
+    <symbol id="balloon" viewBox="0 0 24 52">
+      <path d="M12 29c-2 4 2 6 0 10s-2 7 0 11" fill="none" stroke="#D3C8EC" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="12" cy="13" rx="10" ry="12.5" fill="currentColor"/>
+      <path d="M12 25.5l-3 3.5h6z" fill="currentColor"/>
+      <ellipse cx="8" cy="9" rx="2.2" ry="4" fill="#fff" opacity=".35"/>
+    </symbol>
+
+    <!-- small reindeer facing right, with a violet scarf and a red nose -->
+    <symbol id="deer" viewBox="0 0 64 60">
+      <g fill="#7A4E2A">
+        <rect x="14" y="40" width="4.4" height="17" rx="2"/>
+        <rect x="21" y="41" width="4.4" height="16" rx="2"/>
+        <rect x="37" y="41" width="4.4" height="16" rx="2"/>
+        <rect x="44" y="40" width="4.4" height="17" rx="2"/>
+      </g>
+      <ellipse cx="30" cy="38" rx="18" ry="10" fill="#9B6B3F"/>
+      <circle cx="11" cy="33" r="3.2" fill="#F1EBFF"/>
+      <ellipse cx="45" cy="29" rx="6" ry="11" transform="rotate(28 45 29)" fill="#9B6B3F"/>
+      <path d="M41 25C45 31 51 30 54 26" fill="none" stroke="#B79CFF" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M44 30L42.5 38" fill="none" stroke="#B79CFF" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="51" cy="20" r="7" fill="#9B6B3F"/>
+      <ellipse cx="57" cy="23" rx="5" ry="4" fill="#B98552"/>
+      <circle cx="61" cy="23" r="2.6" fill="#D93550"/>
+      <circle cx="53" cy="18" r="1.2" fill="#1A0F2E"/>
+      <ellipse cx="46" cy="13" rx="2.2" ry="4.4" transform="rotate(-35 46 13)" fill="#7A4E2A"/>
+      <g fill="none" stroke="#E3B341" stroke-width="1.8" stroke-linecap="round">
+        <path d="M49 14C47 9 47 5 49 2M47.6 8.5C45 7.5 44 6 43.6 4"/>
+        <path d="M53 13.5C54 9 56 6 59 4.5M55.2 8.4C57.5 8.5 59 8 60 6.5"/>
+      </g>
+      <circle cx="45.5" cy="32" r="1.7" fill="#F4C752"/>
     </symbol>
 
     <path id="lf" d="M0 0C4 -5 12 -5 18 0C12 5 4 5 0 0Z"/>
@@ -474,11 +554,43 @@ body.xmas .xstars,body.xmas .cable{display:block}
     <a href="tel:+201557779691">+20 155 777 9691</a>
     <a href="https://wa.me/201557779691" target="_blank" rel="noopener">WhatsApp</a>
     <a href="mailto:kareem.rafat.eltablawy@gmail.com">kareem.rafat.eltablawy@gmail.com</a>
+    <a href="https://kareem-eltablawy.github.io/" target="_blank" rel="noopener">kareem-eltablawy.github.io</a>
     <a href="https://www.linkedin.com/in/kareem-e-67a538272/" target="_blank" rel="noopener">linkedin.com/in/kareem-e-67a538272</a>
     <a href="https://github.com/Kareem-Eltablawy" target="_blank" rel="noopener">github.com/Kareem-Eltablawy</a>
-    <span>Cairo, Egypt</span>
+    <span>Shebin Elkom, Egypt</span>
   </div>
 </header>
+
+<!-- CHRISTMAS SCENE: red balloons, presents and small reindeer -->
+<div class="xscene" aria-hidden="true">
+  <svg class="xs-b" width="74" height="60" viewBox="0 0 90 72" focusable="false">
+    <g class="fl f1"><use href="#balloon" x="2" y="8" width="26" height="56" style="color:#D93550"/></g>
+    <g class="fl f2"><use href="#balloon" x="32" y="2" width="26" height="56" style="color:#C8283F"/></g>
+    <g class="fl f3"><use href="#balloon" x="62" y="10" width="26" height="56" style="color:#FF8797"/></g>
+  </svg>
+  <svg class="xs-g" width="86" height="43" viewBox="0 0 100 50" focusable="false">
+    <use href="#gift" x="0" y="18" width="32" height="32" style="color:#D93550"/>
+    <use href="#gift" x="30" y="26" width="24" height="24" style="color:#7B5CD6"/>
+    <use href="#gift" x="52" y="8" width="42" height="42" style="color:#1F7A4D"/>
+  </svg>
+  <i class="xl"></i>
+  <svg class="xs-d" width="186" height="56" viewBox="0 0 200 60" focusable="false">
+    <g class="db d1"><use href="#deer" x="0" y="0" width="64" height="60"/></g>
+    <g class="db d2"><use href="#deer" x="68" y="0" width="64" height="60"/></g>
+    <g class="db d3"><use href="#deer" x="136" y="0" width="64" height="60"/></g>
+  </svg>
+  <i class="xl"></i>
+  <svg class="xs-g xs-r" width="86" height="43" viewBox="0 0 100 50" focusable="false">
+    <use href="#gift" x="0" y="8" width="42" height="42" style="color:#7B5CD6"/>
+    <use href="#gift" x="44" y="22" width="28" height="28" style="color:#D93550"/>
+    <use href="#gift" x="70" y="14" width="30" height="36" style="color:#1F7A4D"/>
+  </svg>
+  <svg class="xs-b xs-r" width="74" height="60" viewBox="0 0 90 72" focusable="false">
+    <g class="fl f2"><use href="#balloon" x="4" y="4" width="26" height="56" style="color:#C8283F"/></g>
+    <g class="fl f3"><use href="#balloon" x="34" y="10" width="26" height="56" style="color:#D93550"/></g>
+    <g class="fl f1"><use href="#balloon" x="62" y="2" width="26" height="56" style="color:#FF8797"/></g>
+  </svg>
+</div>
 
 <div class="layout">
 <main>
@@ -487,7 +599,7 @@ body.xmas .xstars,body.xmas .cable{display:block}
 <section class="section">
   <div class="sl">About Me</div>
   <p class="summary">
-    Software engineer and game developer (B.Sc. Computer Science &amp; Engineering) and founder of Strawberries Studios, currently developing Project Moon, an open-world fantasy action game in Unreal Engine 5 C++. My work centers on event-driven, data-driven systems: pooling, pre-baked schedules and scenarios, and lightweight runtime selection from Data Assets, so NPC behavior and combat feel fluid with minimal CPU cost.
+    Software engineer and game developer (B.Sc. Computer Science &amp; Engineering) and founder of Strawberries Studios, currently developing Project Moon, an open-world fantasy action game in Unreal Engine 5 C++. My work centers on event-driven, data-driven systems: pooling, pre-baked schedules and scenarios, and lightweight runtime selection from Data Assets, so NPC behavior and combat feel fluid with minimal CPU cost. Released 11 games and 13 prototypes on PC and mobile; aiming for senior engine and gameplay engineering.
   </p>
 </section>
 
@@ -497,11 +609,11 @@ body.xmas .xstars,body.xmas .cable{display:block}
 
   <div class="job">
     <div class="job-top">
-      
       <div class="co">Strawberries</div>
       <div class="jdate">01 Aug 2025 – Present</div>
     </div>
     <div class="jrole">Founder &amp; Game Developer</div>
+    <div class="jloc">Shebin Elkom, Egypt</div>
     <ul>
       <li>Founded and run my own game studio, and lead development of Project Moon, an open-world fantasy action game.</li>
       <li>Own the technical side end to end: architecture, gameplay, AI, animation, optimization and tooling.</li>
@@ -550,7 +662,7 @@ body.xmas .xstars,body.xmas .cable{display:block}
     <div class="ptitle">Project Moon</div>
     <div class="pdesc">An open-world fantasy action game, with multiple enemy types, companions and a MetaHuman player character. Enemy, companion and NPC AI is written entirely in C++, alongside custom C++ animation systems. It also has a day/night cycle with NPC daily routines, a player-led companion team, and Data Assets that designers can tune without touching code.</div>
     <div class="ptags"><span class="ptag">UE5 C++</span><span class="ptag">Open World</span><span class="ptag">MetaHuman</span><span class="ptag">Data Assets</span><span class="ptag">Custom Animation</span></div>
-    <div class="plinks"><span><b>Link</b><a class="lnk" href="https://lnkd.in/p/ekNyzEw3" target="_blank" rel="noopener">lnkd.in/p/ekNyzEw3</a></span></div>
+    <div class="plinks"><span><b>Link</b><a class="lnk" href="https://lnkd.in/p/ekNyzEw3" target="_blank" rel="noopener">LinkedIn post</a></span></div>
   </article>
 
   <article class="proj">
@@ -565,24 +677,38 @@ body.xmas .xstars,body.xmas .cable{display:block}
   </article>
 
   <article class="proj">
-    <div class="pnum">03 · Graduation Project</div>
+    <div class="pnum">03 · 16 Nov 2024 – 06 Mar 2025 · Emerald Space</div>
+    <div class="ptitle">Red Dunes Market</div>
+    <div class="pdesc">First-person 3D market-management game set in a sci-fi colony near Mars, released for free on itch.io. Players order stock, fill shelves, hire robotic shopkeepers and expand the market while customers buy goods and demand changes. I developed the gameplay and the shop-staff and customer systems in Unity as part of my freelance studio, Emerald Space. Built on a single scalable FSM, with crowd and NPC systems.</div>
+    <div class="ptags"><span class="ptag">Unity</span><span class="ptag">Single Scalable FSM</span><span class="ptag">Crowd Systems</span><span class="ptag">NPC Systems</span><span class="ptag">Shop-Staff &amp; Customer Systems</span><span class="ptag">itch.io</span></div>
+    <div class="plinks">
+      <span><b>Play</b><a class="lnk" href="https://emerald-space.itch.io/red-dunes-market" target="_blank" rel="noopener">itch.io page</a></span>
+      <span><b>Video</b><a class="lnk" href="https://youtu.be/GyXuOagUkaE?si=fn-Z3w_DX5PLThBr" target="_blank" rel="noopener">YouTube</a></span>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="pnum">04 · Graduation Project · 2025</div>
     <div class="ptitle">SunShine <span class="hl">· A+ grade · certificate awards</span></div>
-    <div class="pdesc">Graduation project of four indie games and a game store website.</div>
-    <div class="ptags"><span class="ptag">4 Indie Games</span><span class="ptag">Game Store Website</span></div>
+    <div class="pdesc">Graduation project of four indie Unity games and a game store website.</div>
+    <div class="ptags"><span class="ptag">Unity</span><span class="ptag">4 Indie Games</span><span class="ptag">Game Store Website</span></div>
+    <div class="plinks"><span><b>Code</b><a class="lnk" href="https://github.com/Kareem-Eltablawy/graduation-project-2025" target="_blank" rel="noopener">GitHub</a></span></div>
   </article>
 
   <article class="proj">
-    <div class="pnum">04</div>
+    <div class="pnum">05 · Emerald Space</div>
     <div class="ptitle">Floral Essence</div>
-    <div class="pdesc">Sensory-driven enemy AI and allied NPC combat, with distance-based AI and animation scaling.</div>
-    <div class="ptags"><span class="ptag">Sensory AI</span><span class="ptag">Allied NPC Combat</span><span class="ptag">AI &amp; Animation Scaling</span></div>
+    <div class="pdesc">Unity sensory-driven enemy AI and allied NPC combat, with quest-based gameplay and growth for a potion-crafting shop.</div>
+    <div class="ptags"><span class="ptag">Unity</span><span class="ptag">Sensory AI</span><span class="ptag">Allied NPC Combat</span><span class="ptag">Quest-Based Gameplay</span><span class="ptag">Potion Crafting</span></div>
+    <div class="plinks"><span><b>Play</b><a class="lnk" href="https://emerald-space.itch.io/floral-essence" target="_blank" rel="noopener">itch.io page</a></span></div>
   </article>
 
   <article class="proj">
-    <div class="pnum">05</div>
-    <div class="ptitle">Gather The Plants</div>
-    <div class="pdesc">Casual mobile runner with coins, sound effects and a settings menu.</div>
-    <div class="ptags"><span class="ptag">Mobile</span><span class="ptag">Casual Runner</span></div>
+    <div class="pnum">06 · Emerald Space</div>
+    <div class="ptitle">Gather Plants</div>
+    <div class="pdesc">Unity hyper-casual mobile runner game where you grow a runners’ team.</div>
+    <div class="ptags"><span class="ptag">Unity</span><span class="ptag">Hyper-Casual</span><span class="ptag">Mobile Runner</span></div>
+    <div class="plinks"><span><b>Play</b><a class="lnk" href="https://emerald-space.itch.io/gather-plants" target="_blank" rel="noopener">itch.io page</a></span></div>
   </article>
 </section>
 
@@ -609,7 +735,6 @@ body.xmas .xstars,body.xmas .cable{display:block}
       <dt>Final grade</dt><dd>Very Good (B-), 78.0%. Cumulative GPA 2.601 / 4.0</dd>
       <dt>Level in EQF</dt><dd>EQF level 6</dd>
       <dt>Thesis</dt><dd>SunShine – graduation project: four indie games and a game-store website (Graduation Project 1 and 2)</dd>
-      <dt>Field training</dt><dd>AI &amp; Entertainment (Field Training 1, Fall 2022) · Social Media Marketing at ITI Mansoura (Field Training 2, Summer 2025)</dd>
     </dl>
     <div class="plinks">
       <span><b>Website</b><a class="lnk" href="https://www.nmu.edu.eg/" target="_blank" rel="noopener">nmu.edu.eg</a></span>
@@ -651,22 +776,6 @@ body.xmas .xstars,body.xmas .cable{display:block}
       <dt>Transcript entry</dt><dd>CSE292 · Field Training 2 In Computer Science · Summer 2024–2025 · Grade A-</dd>
     </dl>
     <div class="ptags"><span class="ptag">Social Media Marketing</span><span class="ptag">ITI Mansoura</span><span class="ptag">Field Training 2</span></div>
-  </article>
-</section>
-
-<!-- CREATIVE WORKS -->
-<section class="section">
-  <div class="sl">Creative Works</div>
-
-  <article class="proj">
-    <div class="pnum">16 Nov 2024 – 06 Mar 2025</div>
-    <div class="ptitle">Red Dunes Market</div>
-    <div class="pdesc">First-person 3D market-management game set in a sci-fi colony near Mars, released for free on itch.io. Players order stock, fill shelves, hire robotic shopkeepers and expand the market while customers buy goods and demand changes. I developed the gameplay and the shop-staff and customer systems in Unity as part of my freelance studio, Emerald Space. Built on a single scalable FSM, with crowd and NPC systems.</div>
-    <div class="ptags"><span class="ptag">Unity</span><span class="ptag">Single Scalable FSM</span><span class="ptag">Crowd Systems</span><span class="ptag">NPC Systems</span><span class="ptag">Shop-Staff &amp; Customer Systems</span><span class="ptag">itch.io</span></div>
-    <div class="plinks">
-      <span><b>Links</b><a class="lnk" href="https://emerald-space.itch.io/red-dunes-market" target="_blank" rel="noopener">itch.io page</a></span>
-      <span><a class="lnk" href="https://youtu.be/GyXuOagUkaE?si=fn-Z3w_DX5PLThBr" target="_blank" rel="noopener">YouTube video</a></span>
-    </div>
   </article>
 </section>
 
@@ -781,7 +890,7 @@ body.xmas .xstars,body.xmas .cable{display:block}
 </aside>
 </div>
 
-<!-- SKILLS (full width) — same groups and order as the CV -->
+<!-- SKILLS (full width) — compact list as in the CV; detailed architecture lives in the section below -->
 <section class="wide">
   <div class="sl">Skills</div>
   <div class="skills-grid">
@@ -803,71 +912,30 @@ body.xmas .xstars,body.xmas .cable{display:block}
     </div>
 
     <div class="sg">
-      <div class="sgl">AI &amp; Combat</div>
-      <p class="sgd">Enemy, companion and NPC AI written entirely in C++ on a custom state-based brain, with attacks, dodging, defending and hit reactions.</p>
+      <div class="sgl">Unreal Systems</div>
       <div class="tags">
         <span class="tag g">Gameplay Ability System (GAS)</span>
         <span class="tag v">Behavior Trees (C++ &amp; Blueprint)</span>
-      </div>
-    </div>
-
-    <div class="sg">
-      <div class="sgl">Animation Systems</div>
-      <div class="tags">
-        <span class="tag g">FAnimInstanceProxy</span>
-        <span class="tag v">Mode A/B/C Blend Architecture</span>
-        <span class="tag v">Snapshot Blending</span>
-        <span class="tag v">Motion Matching (GASP C++)</span>
-        <span class="tag v">Upper/Lower Body Concurrent Layers</span>
-        <span class="tag v">MetaHuman Face Pipeline (ControlRig · RigLogic · Face Control Board)</span>
-        <span class="tag v">Proxy Anim Instances</span>
+        <span class="tag v">Motion Matching (GASP)</span>
+        <span class="tag v">Control Rig</span>
+        <span class="tag v">MetaHuman</span>
         <span class="tag v">Animation Sequencer</span>
+        <span class="tag v">UMG (C++ &amp; Blueprint)</span>
+        <span class="tag v">Data Assets</span>
       </div>
     </div>
 
     <div class="sg">
-      <div class="sgl">Performance &amp; Systems</div>
+      <div class="sgl">Core Concepts</div>
       <div class="tags">
-        <span class="tag g">Actor Pooling</span>
-        <span class="tag v">Overlap-Based Activation Volumes</span>
-        <span class="tag v">Zero-Tick Architecture</span>
-        <span class="tag v">Timer-Driven Projectile Pools</span>
-        <span class="tag v">Multithreading</span>
-        <span class="tag v">Memory Pooling</span>
+        <span class="tag g">Event-Driven (Zero-Tick) Design</span>
+        <span class="tag g">Data-Driven Design</span>
+        <span class="tag v">Object &amp; Memory Pooling</span>
         <span class="tag v">Asset Streaming</span>
+        <span class="tag v">Multithreading</span>
         <span class="tag v">Data-Oriented Design</span>
-        <span class="tag v">Curve-Driven Character Movement</span>
-      </div>
-    </div>
-
-    <div class="sg">
-      <div class="sgl">Architecture</div>
-      <div class="tags">
-        <span class="tag g">UPrimaryDataAsset Hierarchies</span>
         <span class="tag v">OOP &amp; Design Patterns</span>
-        <span class="tag v">UPROPERTY GC Contracts</span>
-        <span class="tag v">TObjectPtr Ownership</span>
-        <span class="tag v">TWeakObjectPtr Cross-Actor Safety</span>
-        <span class="tag v">AC-as-Brain / Proxy-as-Reader</span>
-        <span class="tag v">Inheritance-Driven NPC Scalability</span>
-        <span class="tag v">Network Prediction (FSavedMove_Character)</span>
-      </div>
-    </div>
-
-    <div class="sg">
-      <div class="sgl">Soft Skills &amp; Communication</div>
-      <p class="sgd">Built through the student union, the Innovators club, school activities and my graduation defence.</p>
-      <div class="tags">
-        <span class="tag g">Social Media Marketing</span>
-        <span class="tag g">Mentoring Students</span>
-        <span class="tag g">Presenting</span>
-        <span class="tag v">Storytelling &amp; Script Writing</span>
-        <span class="tag v">Speech Writing</span>
-        <span class="tag v">Event Management</span>
-        <span class="tag v">Event Regulations</span>
-        <span class="tag v">Report Writing</span>
-        <span class="tag v">Reliable Task Planning</span>
-        <span class="tag v">Teamwork</span>
+        <span class="tag v">Network Prediction</span>
       </div>
     </div>
 
@@ -875,8 +943,32 @@ body.xmas .xstars,body.xmas .cable{display:block}
       <div class="sgl">Tools</div>
       <div class="tags">
         <span class="tag v">Git</span><span class="tag v">Agile / Scrum</span>
-        <span class="tag v">Technical Documentation</span>
-        <span class="tag v">UMG (Unreal UI, C++ &amp; Blueprint)</span>
+        <span class="tag v">Technical Documentation</span><span class="tag v">Blender</span>
+      </div>
+    </div>
+
+    <div class="sg">
+      <div class="sgl">Marketing</div>
+      <div class="tags">
+        <span class="tag g">Social Media Marketing and Management</span>
+      </div>
+    </div>
+
+    <div class="sg">
+      <div class="sgl">Soft Skills</div>
+      <div class="tags">
+        <span class="tag g">Problem Solving</span>
+        <span class="tag g">Quality and Attention to Detail</span>
+        <span class="tag g">Adaptability</span>
+        <span class="tag g">Project Management</span>
+        <span class="tag g">Teamwork and Leadership</span>
+        <span class="tag v">Mentoring Students</span>
+        <span class="tag v">Presenting</span>
+        <span class="tag v">Report and Technical Writing</span>
+        <span class="tag v">Storytelling and Script Writing</span>
+        <span class="tag v">Speech Writing</span>
+        <span class="tag v">Task Planning</span>
+        <span class="tag v">Event Management</span>
       </div>
     </div>
 
@@ -898,7 +990,7 @@ body.xmas .xstars,body.xmas .cable{display:block}
     <div class="titem">
       <div class="ttitle">AI &amp; combat</div>
       <ul class="tlist">
-        <li>Enemy, companion and NPC AI written entirely in C++, with attacks, dodging, defending and hit reactions.</li>
+        <li>Enemy, companion and NPC AI written entirely in C++ on a custom state-based brain, with attacks, dodging, defending and hit reactions, driven by emotions and external effects.</li>
       </ul>
       <div class="ptags"><span class="ptag">Event-Driven Systems</span><span class="ptag">Finite State Machines</span><span class="ptag">Parallel State Machines</span><span class="ptag">Zero-Tick Brain Architecture</span></div>
     </div>
@@ -908,15 +1000,15 @@ body.xmas .xstars,body.xmas .cable{display:block}
       <ul class="tlist">
         <li>Custom C++ animation systems for characters, with smooth transitions that don’t pop on interrupts and stable performance with many characters on screen.</li>
       </ul>
-      <div class="ptags"><span class="ptag">FAnimInstanceProxy</span><span class="ptag">Mode A/B/C Blend Architecture</span><span class="ptag">Snapshot Blending</span><span class="ptag">Motion Matching (GASP C++)</span><span class="ptag">Upper/Lower Body Concurrent Layers</span><span class="ptag">MetaHuman Face Pipeline</span><span class="ptag">ControlRig</span><span class="ptag">RigLogic</span><span class="ptag">Face Control Board</span><span class="ptag">Proxy Anim Instances</span><span class="ptag">Animation Sequencer</span></div>
+      <div class="ptags"><span class="ptag">FAnimInstanceProxy</span><span class="ptag">Mode A/B/C Blend Architecture</span><span class="ptag">Snapshot Blending</span><span class="ptag">Motion Matching (GASP C++)</span><span class="ptag">Upper/Lower Body Concurrent Layers</span><span class="ptag">MetaHuman Face Pipeline</span><span class="ptag">ControlRig</span><span class="ptag">RigLogic</span><span class="ptag">Face Control Board</span><span class="ptag">Proxy Anim Instances</span></div>
     </div>
 
     <div class="titem">
       <div class="ttitle">Living world</div>
       <ul class="tlist">
         <li>A day/night cycle and NPC daily routines (sleep, meals, idle) driven by in-game time.</li>
-        <li>Built an NPC daily-life system with zero Tick functions, with every detail set in Data Assets.</li>
-        <li>In An Gèadh, NPC moods are driven by hormones, emotions and weather; Python automates Data Asset and map generation, and everything is event-driven with no Tick.</li>
+        <li>Schedules are baked into Data Assets ahead of time, so at runtime the NPC only selects the best decision for its scheduled slot. Built with zero Tick functions.</li>
+        <li>In An Gèadh, NPC moods are driven by hormones, emotions and weather; Python automates Data Asset and map generation.</li>
       </ul>
       <div class="ptags"><span class="ptag">Zero-Tick Architecture</span><span class="ptag">Data-Driven NPC Pipelines</span><span class="ptag">Python Automation</span></div>
     </div>
@@ -924,7 +1016,7 @@ body.xmas .xstars,body.xmas .cable{display:block}
     <div class="titem">
       <div class="ttitle">Companions</div>
       <ul class="tlist">
-        <li>A player-led companion team with commands and roster limits.</li>
+        <li>A player-led companion team where you command soldiers and use special weapons, with commands and roster limits.</li>
       </ul>
       <div class="ptags"><span class="ptag">Inheritance-Driven NPC Scalability</span></div>
     </div>
@@ -933,17 +1025,18 @@ body.xmas .xstars,body.xmas .cable{display:block}
       <div class="ttitle">Data-driven design</div>
       <ul class="tlist">
         <li>Designers tune values in Data Assets without changing code.</li>
-        <li>Pooling, pre-baked schedules and scenarios, and lightweight runtime selection from Data Assets keep NPC behavior fluid at minimal CPU cost.</li>
+        <li>Python scripts assign thousands of assets in seconds.</li>
       </ul>
-      <div class="ptags"><span class="ptag">UPrimaryDataAsset Hierarchies</span><span class="ptag">Data-Driven NPC Pipelines</span></div>
+      <div class="ptags"><span class="ptag">UPrimaryDataAsset Hierarchies</span><span class="ptag">Prebaked Scenario Matcher</span></div>
     </div>
 
     <div class="titem">
       <div class="ttitle">Performance</div>
       <ul class="tlist">
-        <li>Event-driven logic, distance-based AI and animation LOD, and compact data layouts for hot paths.</li>
+        <li>Only NPCs near the player run full behavior, and distant ones are not animated.</li>
+        <li>Physics, collision and visibility are enabled and disabled per actor type based on the player's position, using custom polygon overlap zones.</li>
       </ul>
-      <div class="ptags"><span class="ptag">Actor Pooling</span><span class="ptag">Overlap-Based Activation Volumes</span><span class="ptag">Zero-Tick Architecture</span><span class="ptag">Timer-Driven Projectile Pools</span><span class="ptag">Curve-Driven Character Movement</span><span class="ptag">Data-Oriented Design</span></div>
+      <div class="ptags"><span class="ptag">Actor Pooling</span><span class="ptag">Overlap-Based Activation Volumes</span><span class="ptag">Timer-Driven Projectile Pools</span><span class="ptag">Curve-Driven Character Movement</span></div>
     </div>
 
     <div class="titem">
@@ -951,7 +1044,7 @@ body.xmas .xstars,body.xmas .cable{display:block}
       <ul class="tlist">
         <li>Core systems in native C++, with Blueprints used only for designer-facing configuration.</li>
       </ul>
-      <div class="ptags"><span class="ptag">UPROPERTY GC Contracts</span><span class="ptag">TObjectPtr Ownership</span><span class="ptag">TWeakObjectPtr Cross-Actor Safety</span><span class="ptag">AC-as-Brain / Proxy-as-Reader</span><span class="ptag">Network Prediction (FSavedMove_Character)</span><span class="ptag">OOP &amp; Design Patterns</span></div>
+      <div class="ptags"><span class="ptag">UPROPERTY GC Contracts</span><span class="ptag">TObjectPtr Ownership</span><span class="ptag">TWeakObjectPtr Cross-Actor Safety</span><span class="ptag">AC-as-Brain / Proxy-as-Reader</span><span class="ptag">Network Prediction (FSavedMove_Character)</span></div>
     </div>
 
     <div class="titem">
@@ -970,17 +1063,15 @@ body.xmas .xstars,body.xmas .cable{display:block}
     <div class="titem">
       <div class="ttitle">AI</div>
       <ul class="tlist">
-        <li>Behavior trees, FSMs and utility AI written from scratch in C#, for strategy, simulation and open-world projects.</li>
-        <li>Red Dunes Market runs on a single scalable FSM, with crowd and NPC systems.</li>
+        <li>Behavior trees, FSMs and utility AI fully event-driven in C#.</li>
       </ul>
-      <div class="ptags"><span class="ptag">Behavior Trees</span><span class="ptag">Finite State Machines</span><span class="ptag">Utility AI</span><span class="ptag">GOAP</span><span class="ptag">Crowd Systems</span></div>
+      <div class="ptags"><span class="ptag">Behavior Trees</span><span class="ptag">Finite State Machines</span><span class="ptag">Utility AI</span><span class="ptag">GOAP</span></div>
     </div>
 
     <div class="titem">
       <div class="ttitle">Data-driven design</div>
       <ul class="tlist">
-        <li>ScriptableObjects as the source of truth, fed by JSON from ASP.NET and REST backends.</li>
-        <li>Data pipelines that let server data update game content without code changes or rebuilds.</li>
+        <li>ScriptableObjects as the source of truth, fed by JSON from ASP.NET and a REST backend if needed.</li>
       </ul>
       <div class="ptags"><span class="ptag">ScriptableObjects</span><span class="ptag">JSON</span><span class="ptag">REST</span><span class="ptag">ASP.NET</span><span class="ptag">.NET</span><span class="ptag">MAUI</span><span class="ptag">SQL</span></div>
     </div>
@@ -996,25 +1087,15 @@ body.xmas .xstars,body.xmas .cable{display:block}
     <div class="titem">
       <div class="ttitle">Performance</div>
       <ul class="tlist">
-        <li>World streaming, object pooling, AI LOD, and ECS/Jobs/Burst for CPU-heavy simulation.</li>
-        <li>Built world streaming and object pooling for open environments and mobile performance.</li>
+        <li>World streaming, object pooling, AI LOD, and familiarity with DOTS (ECS, Jobs, Burst).</li>
+        <li>No Destroy calls on any GameObject: everything is kept in a pool dictionary and deactivated and reactivated based on the stream of the game.</li>
       </ul>
-      <div class="ptags"><span class="ptag">World Streaming</span><span class="ptag">Object Pooling</span><span class="ptag">AI LOD</span><span class="ptag">ECS</span><span class="ptag">Jobs</span><span class="ptag">Burst</span><span class="ptag">Multithreading</span></div>
-    </div>
-
-    <div class="titem">
-      <div class="ttitle">Shipped games &amp; content</div>
-      <ul class="tlist">
-        <li>Released 11 playable games and 13 prototypes on PC and mobile.</li>
-        <li>Built two Unity games for the Digitopia national competition 2025 (Games and Digital Arts).</li>
-        <li>Optimized and integrated AI-generated models in Unity, and set up basic cinematics.</li>
-      </ul>
-      <div class="ptags"><span class="ptag">PC</span><span class="ptag">Mobile</span><span class="ptag">itch.io</span><span class="ptag">Digitopia 2025</span></div>
+      <div class="ptags"><span class="ptag">World Streaming</span><span class="ptag">Object Pooling</span><span class="ptag">AI LOD</span><span class="ptag">DOTS</span><span class="ptag">Multithreading</span></div>
     </div>
   </div>
 </section>
 
-<!-- FLORAL DIVIDER -->
+<!-- FLORAL DIVIDER (hidden while the Christmas theme is on) -->
 <div class="fdiv" aria-hidden="true">
   <i></i>
   <svg viewBox="0 0 120 40" width="130" height="43" xmlns="http://www.w3.org/2000/svg">
@@ -1033,6 +1114,22 @@ body.xmas .xstars,body.xmas .cable{display:block}
     <use href="#rose" x="47" y="7" width="26" height="26"/>
   </svg>
   <i></i>
+</div>
+
+<!-- CHRISTMAS FOOTER SCENE: two reindeer and a pile of presents -->
+<div class="xfoot" aria-hidden="true">
+  <svg class="xf-d" width="58" height="54" viewBox="0 0 64 60" focusable="false">
+    <g class="db d1"><use href="#deer" x="0" y="0" width="64" height="60"/></g>
+  </svg>
+  <svg class="xf-g" width="118" height="52" viewBox="0 0 120 52" focusable="false">
+    <use href="#gift" x="0" y="20" width="32" height="32" style="color:#7B5CD6"/>
+    <use href="#gift" x="28" y="8" width="44" height="44" style="color:#D93550"/>
+    <use href="#gift" x="70" y="22" width="30" height="30" style="color:#1F7A4D"/>
+    <use href="#gift" x="96" y="30" width="22" height="22" style="color:#FF8797"/>
+  </svg>
+  <svg class="xf-d xf-m" width="58" height="54" viewBox="0 0 64 60" focusable="false">
+    <g class="db d3"><use href="#deer" x="0" y="0" width="64" height="60"/></g>
+  </svg>
 </div>
 
 <footer>
